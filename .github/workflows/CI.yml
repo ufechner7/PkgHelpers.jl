@@ -21,7 +21,7 @@ jobs:
         version:
           - '1.4'
           - '1.6'
-          - '1.9'
+          # - '1.9' there is a known bug in glibc which causes this https://github.com/JuliaLang/julia/issues/57250, no fix expected
           - '1.10'
           - '1.12'
           - '1.13' # nightly won't work when the julia version is restricted
@@ -34,6 +34,7 @@ jobs:
             arch: x64
             version: 1
           - os: macOS-latest
+            force-arch: true
             arch: x64
             version: 1
     steps:
