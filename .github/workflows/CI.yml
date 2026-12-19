@@ -34,7 +34,6 @@ jobs:
             arch: x64
             version: 1
           - os: macOS-latest
-            force-arch: true
             arch: x64
             version: 1
     steps:
@@ -43,6 +42,7 @@ jobs:
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
+          force-arch: true
       - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
