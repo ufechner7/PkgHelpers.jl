@@ -23,7 +23,8 @@ jobs:
           - '1.6'
           - '1.9'
           - '1.10'
-          - '1.12' # nightly won't work when the julia version is restricted
+          - '1.12'
+          - '1.13' # nightly won't work when the julia version is restricted
         os:
           - ubuntu-latest
         arch:
@@ -36,12 +37,12 @@ jobs:
             arch: x64
             version: 1
     steps:
-      - uses: actions/checkout@v3
-      - uses: julia-actions/setup-julia@v1
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
-      - uses: julia-actions/cache@v1
+      - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
   docs:
@@ -49,8 +50,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v2
-      - uses: julia-actions/setup-julia@v1
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
         with:
           version: '1.10' # use Julia 1.10 for docs; docs/Project.toml supports Julia 1.9 and 1.10, with 1.10 as the latest
       - uses: julia-actions/julia-buildpkg@v1
